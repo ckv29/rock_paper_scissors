@@ -1,5 +1,6 @@
 import random
 import sys
+import ScoreBoard
 
 dialog_dickt = {
     'intro' : 'Добро пожаловать в игру! Сейчас мы на каменцы определим, кто круче.',
@@ -10,7 +11,8 @@ dialog_dickt = {
     'cpuWin' : 'Увы, вам не повезло, победа в этом раунде осталась за мной.',
     'tryAgain' : 'Если продолжаем играть введите yes: ',
     'exit' : 'До свидания!',
-    'notValidMove' : 'Нет такого хода, попробуйте ещё раз!'
+    'notValidMove' : 'Нет такого хода, попробуйте ещё раз!',
+    'writeScore' : 'Если хотите записать счёт игры введите yes: '
 }
 
 items = ['stone','paper','scissors']
@@ -27,8 +29,10 @@ def who_win(plMove,cpuMove):
         res='draw'
     elif (plMove == 'stone' and cpuMove == 'scissors') or (plMove == 'paper' and cpuMove == 'stone') or (plMove == 'scissors' and cpuMove == 'paper'):
         res='plWin'
+        ScoreBoard.changeScore(1)
     else:
         res='cpuWin'    
+        ScoreBoard.changeScore(2)
     return res            
 
 
@@ -51,6 +55,9 @@ def main():
         print(f'Мой ход: {cpuMove}')
         res = who_win(plMove, cpuMove)
         print(dialog_dickt[res])
+        print(f'Счёт : \n {ScoreBoard.showScore()}')
+        if input(dialog_dickt['writeScore']) == 'yes':
+            ScoreBoard.saveResults()
         if input(dialog_dickt['tryAgain']) != 'yes':
             print(dialog_dickt['exit'])
             sys.exit(0)
