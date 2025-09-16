@@ -17,13 +17,19 @@ dialog_dickt = {
 
 items = ['stone','paper','scissors']
 
+
+# Ход компьютера
 def cpu_move():
     return random.choice(items)
 
+
+### Ход игрока
 def plyer_move():
     move = input(dialog_dickt['move_pl'])    
     return move
 
+
+# Функция определения победителя
 def who_win(plMove,cpuMove):
     if plMove == cpuMove:
         res='draw'
@@ -37,15 +43,20 @@ def who_win(plMove,cpuMove):
 
 
 def main():
+    # Приветствие
+    print(dialog_dickt['intro'])
+    print(dialog_dickt['rules'])
+    
+    # Игровой цикл
     while True:
-        print(dialog_dickt['intro'])
-        print(dialog_dickt['rules'])
         plMove=''
+        # Цикл хода пользователя
         while plMove == '':
             plMove = plyer_move()
             if plMove == 'exit':
                 print(dialog_dickt['exit'])
                 sys.exit(0)
+            # Проверка хода на валидность    
             if plMove not in items:
                 print(dialog_dickt['notValidMove'])
                 print(dialog_dickt['rules'])
@@ -56,6 +67,7 @@ def main():
         res = who_win(plMove, cpuMove)
         print(dialog_dickt[res])
         print(f'Счёт : \n {ScoreBoard.showScore()}')
+        # Запись в файл       
         if input(dialog_dickt['writeScore']) == 'yes':
             ScoreBoard.saveResults()
         if input(dialog_dickt['tryAgain']) != 'yes':
